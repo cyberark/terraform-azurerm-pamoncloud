@@ -12,5 +12,5 @@ resource "azurerm_virtual_machine_extension" "registration_script" {
  }
 SETTINGS
 
-  depends_on = [resource.azurerm_virtual_machine.primary_vault_vm, resource.azurerm_key_vault.primary_vault_key_vault, resource.azurerm_role_assignment.storage_account_role_assignment]
+  depends_on = [resource.azurerm_virtual_machine.primary_vault_vm, resource.azurerm_key_vault.primary_vault_key_vault, resource.azurerm_role_assignment.storage_account_role_assignment, resource.azurerm_role_assignment.storage_container_blob_reader]
 }
