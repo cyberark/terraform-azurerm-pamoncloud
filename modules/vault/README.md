@@ -75,6 +75,12 @@ Example: `terraform state show 'module.vault_vm.azurerm_key_vault.primary_vault_
 | `azurerm_virtual_machine.primary_valut_vm`                         | The primary Vault virtual machine.                                        |
 | `data.azurerm_virtual_machine.vault_vm_data`                       | Data about the Vault VM, used for additional configuration or management. |
 
+### Access Resources
+| Resource                                                  | Description                                                                                                                                       |
+|-----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| `azurerm_role_assignment.storage_account_role_assignment` | Gives the Vault VM identity the `Storage Account Contributor` role on the storage account.                                                        |
+| `azurerm_role_assignment.storage_container_blob_reader`   | Gives the Vault VM identity the `Storage Blob Data Reader` role on the license container only, so the Vault can download the license and key file. |
+
 #### **Miscellaneous**
 | Resource                      | Description                                    |
 |-------------------------------|------------------------------------------------|

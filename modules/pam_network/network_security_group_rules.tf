@@ -601,42 +601,6 @@ locals {
     },
     {
       "nsg_name"                   = "PTA-NSG"
-      "name"                       = "AllowInTCP9"
-      "protocol"                   = "Tcp"
-      "source_port_range"          = "7514"
-      "destination_port_range"     = "7514"
-      "source_address_prefix"      = "0.0.0.0/0"
-      "destination_address_prefix" = "PTA-Subnet"
-      "access"                     = "Allow"
-      "priority"                   = 180
-      "direction"                  = "Inbound"
-    },
-    {
-      "nsg_name"                   = "PTA-NSG"
-      "name"                       = "AllowInTCP10"
-      "protocol"                   = "Tcp"
-      "source_port_range"          = "6514"
-      "destination_port_range"     = "6514"
-      "source_address_prefix"      = "0.0.0.0/0"
-      "destination_address_prefix" = "PTA-Subnet"
-      "access"                     = "Allow"
-      "priority"                   = 190
-      "direction"                  = "Inbound"
-    },
-    {
-      "nsg_name"                   = "PTA-NSG"
-      "name"                       = "AllowInTCP11"
-      "protocol"                   = "Tcp"
-      "source_port_range"          = "11514"
-      "destination_port_range"     = "11514"
-      "source_address_prefix"      = "0.0.0.0/0"
-      "destination_address_prefix" = "PTA-Subnet"
-      "access"                     = "Allow"
-      "priority"                   = 200
-      "direction"                  = "Inbound"
-    },
-    {
-      "nsg_name"                   = "PTA-NSG"
       "name"                       = "AllowInShh1"
       "protocol"                   = "Tcp"
       "source_port_range"          = "22"
@@ -657,42 +621,6 @@ locals {
       "destination_address_prefix" = "PTA-Subnet"
       "access"                     = "Allow"
       "priority"                   = 220
-      "direction"                  = "Inbound"
-    },
-    {
-      "nsg_name"                   = "PTA-NSG"
-      "name"                       = "AllowInUdp1"
-      "protocol"                   = "Udp"
-      "source_port_range"          = "67"
-      "destination_port_range"     = "67"
-      "source_address_prefix"      = "0.0.0.0/0"
-      "destination_address_prefix" = "PTA-Subnet"
-      "access"                     = "Allow"
-      "priority"                   = 230
-      "direction"                  = "Inbound"
-    },
-    {
-      "nsg_name"                   = "PTA-NSG"
-      "name"                       = "AllowInUdp2"
-      "protocol"                   = "Udp"
-      "source_port_range"          = "68"
-      "destination_port_range"     = "68"
-      "source_address_prefix"      = "0.0.0.0/0"
-      "destination_address_prefix" = "PTA-Subnet"
-      "access"                     = "Allow"
-      "priority"                   = 240
-      "direction"                  = "Inbound"
-    },
-    {
-      "nsg_name"                   = "PTA-NSG"
-      "name"                       = "AllowInUdp3"
-      "protocol"                   = "Udp"
-      "source_port_range"          = "11514"
-      "destination_port_range"     = "11514"
-      "source_address_prefix"      = "0.0.0.0/0"
-      "destination_address_prefix" = "PTA-Subnet"
-      "access"                     = "Allow"
-      "priority"                   = 250
       "direction"                  = "Inbound"
     },
     {

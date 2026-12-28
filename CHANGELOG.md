@@ -1,6 +1,15 @@
 # CyberArk PAMonCloud Terraform Package Release Notes
 The PAMonCloud Terraform package includes CyberArk PAM product implementations, delivered as Terraform modules and examples to automate deployment on Azure. This solution provides enhanced flexibility and scalability for deploying core PAM components and associated infrastructure.
 
+## [PAMonCloud Terraform on Azure v15.2] Security update (24.12.2026)
+
+### Fixed
+- The `vault` module now gives the Vault VM identity the `Storage Blob Data Reader` role on the license container (`container_name`). Vault images whose `HardeningActivation.ps1` downloads the license and recovery key with the VM identity failed with HTTP 403 `AuthorizationPermissionMismatch`, because `Storage Account Contributor` has no blob data access. The role is scoped to the container only; `Storage Account Contributor` is unchanged. Applying this version to an existing deployment adds one role assignment.
+
+### Security
+- Removed the `AllowInTCP9`/`AllowInTCP10`/`AllowInTCP11` (TCP 7514/6514/11514) and `AllowInUdp1`/`AllowInUdp2`/`AllowInUdp3` (UDP 67/68/11514) inbound rules from the PTA NSG in the `pam_network` module. These rules allowed any source (0.0.0.0/0), but only for traffic whose source port matched the rule's port. What the NSG allows from inside the virtual network is unchanged.
+- Upgrade note: the `pam_network` rules use `count`, so removing these rules shifts the index of every later rule. On an existing deployment, `terraform apply` replaces those NSG rules (the rest of the PTA NSG, and the Public and PSMGW NSGs). If the apply fails with a rule that "already exists" or a priority conflict, run `terraform apply` again. New deployments are not affected.
+
 ## [PAMonCloud Terraform on Azure v15.2] (07.07.2026)
 
 ### Added
